@@ -70,7 +70,7 @@ function requestSheetBooking(details, bookingId) {
         function cleanup() { clearTimeout(timeout); window.removeEventListener('message', onMessage); form.remove(); iframe.remove(); }
         function finish(error, result) { cleanup(); if (error) reject(error); else resolve(result); }
         function onMessage(event) {
-            if (event.source !== iframe.contentWindow || !event.data || event.data.token !== token) return;
+           if (!event.data || event.data.token !== token) return;
             finish(null, event.data.result);
         }
         window.addEventListener('message', onMessage);
